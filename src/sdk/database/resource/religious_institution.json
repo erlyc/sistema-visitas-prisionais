@@ -1,0 +1,259 @@
+{
+  "id": "102019bd64b96307039b82c0b64273deb24",
+  "version": "102019cf834d7017d5f81a5c09777a5602d",
+  "schema": {
+    "name": "religious_institution",
+    "description": "Registered religious entities participating in the prison ministry.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for the institution.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "System identifier"
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "institution_name",
+        "description": "Official name of the religious institution.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Public record"
+        }
+      },
+      {
+        "name": "cnpj",
+        "description": "14-digit Brazilian corporate tax identifier.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "Tax Identifier"
+        },
+        "pattern": "^\\d{14}$"
+      },
+      {
+        "name": "religious_leader_name",
+        "description": "Name of the primary religious leader.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "PII"
+        }
+      },
+      {
+        "name": "institution_type",
+        "description": "Type of religious institution.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Demographic data"
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "Church"
+          },
+          {
+            "number": 2,
+            "value": "Temple"
+          },
+          {
+            "number": 3,
+            "value": "Mosque"
+          },
+          {
+            "number": 4,
+            "value": "Synagogue"
+          },
+          {
+            "number": 5,
+            "value": "Other"
+          }
+        ]
+      },
+      {
+        "name": "address_street",
+        "description": "Street name of the institution address.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Location data"
+        }
+      },
+      {
+        "name": "address_number",
+        "description": "Building number of the address.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Location data"
+        }
+      },
+      {
+        "name": "address_complement",
+        "description": "Additional address information (e.g., Suite, Apt).",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Location data"
+        },
+        "nullable": true
+      },
+      {
+        "name": "address_neighborhood",
+        "description": "Neighborhood or district of the address.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Location data"
+        }
+      },
+      {
+        "name": "address_city",
+        "description": "City of the address.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Location data"
+        }
+      },
+      {
+        "name": "address_state",
+        "description": "State or province of the address.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Location data"
+        }
+      },
+      {
+        "name": "address_zip_code",
+        "description": "Postal code of the address.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Location data"
+        }
+      },
+      {
+        "name": "user_id",
+        "description": "Reference to the user managing this institution profile.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Foreign Key"
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "cnpj"
+        ],
+        "unique": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "user_id"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "institution_type"
+        ],
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "user_id"
+        ],
+        "referenced_entity": {
+          "name": "user"
+        },
+        "referenced_fields": [
+          "id"
+        ]
+      }
+    ]
+  },
+  "task": {
+    "id": "69b85f53f0b0eafa85d3ccc1",
+    "root": "696e2051238aeb4c8defbf03",
+    "project": "696e2050238aeb4c8defbf02",
+    "user": "18014330-e0b1-706f-d8ff-e684667c1213"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}

@@ -1,0 +1,228 @@
+{
+  "id": "102019c56ec99467bd0bc3e153d7d03364d",
+  "version": "102019c56ec99467a0e99bfca1c96ce8536",
+  "schema": {
+    "name": "prison_visit",
+    "description": "Records of visits made by religious institutions to prison units.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for the visit.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "System identifier"
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "prison_unit_name",
+        "description": "Name of the prison unit being visited.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        }
+      },
+      {
+        "name": "visit_date",
+        "description": "Date scheduled for the visit.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        },
+        "format": "date"
+      },
+      {
+        "name": "visit_time",
+        "description": "Time scheduled for the visit in HH:MM format.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        },
+        "pattern": "^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$"
+      },
+      {
+        "name": "institution_id",
+        "description": "ID of the religious institution conducting the visit.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Foreign Key"
+        }
+      },
+      {
+        "name": "visit_status",
+        "description": "Current status of the visit.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational status"
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "Scheduled"
+          },
+          {
+            "number": 2,
+            "value": "Confirmed"
+          },
+          {
+            "number": 3,
+            "value": "Completed"
+          },
+          {
+            "number": 4,
+            "value": "Cancelled"
+          }
+        ]
+      },
+      {
+        "name": "observations",
+        "description": "Optional notes regarding the visit.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        },
+        "nullable": true
+      },
+      {
+        "name": "created_by_user",
+        "description": "ID of the user who scheduled the visit.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Foreign Key"
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "institution_id"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "created_by_user"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "visit_date"
+        ],
+        "order": true
+      },
+      {
+        "fields": [
+          "visit_status"
+        ],
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "institution_id"
+        ],
+        "referenced_entity": {
+          "name": "religious_institution"
+        },
+        "referenced_fields": [
+          "id"
+        ],
+        "cascade": true
+      },
+      {
+        "referencing_fields": [
+          "created_by_user"
+        ],
+        "referenced_entity": {
+          "name": "user"
+        },
+        "referenced_fields": [
+          "id"
+        ]
+      }
+    ]
+  },
+  "task": {
+    "id": "698f14f0c9b35a1d23121b4a",
+    "root": "696e2051238aeb4c8defbf03",
+    "project": "696e2050238aeb4c8defbf02",
+    "user": "18014330-e0b1-706f-d8ff-e684667c1213"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}

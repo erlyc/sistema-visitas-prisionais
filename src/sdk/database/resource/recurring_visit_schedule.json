@@ -1,0 +1,294 @@
+{
+  "id": "102019bd648968670588def10814a0c6d1e",
+  "version": "102019cf834d7017d5f81a5c09777a5602d",
+  "schema": {
+    "name": "recurring_visit_schedule",
+    "description": "Defines recurring schedules for religious visits to prison units.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for the schedule.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "System identifier"
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "schedule_name",
+        "description": "Name of the recurring schedule.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        }
+      },
+      {
+        "name": "institution_id",
+        "description": "Identifier of the religious institution.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Foreign Key"
+        }
+      },
+      {
+        "name": "prison_unit_name",
+        "description": "Name of the prison unit the schedule applies to.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        }
+      },
+      {
+        "name": "recurrence_type",
+        "description": "Frequency of the recurrence.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "Weekly"
+          },
+          {
+            "number": 2,
+            "value": "Monthly"
+          },
+          {
+            "number": 3,
+            "value": "Yearly"
+          }
+        ]
+      },
+      {
+        "name": "day_of_week",
+        "description": "Day of the week for weekly schedules (0=Sunday to 6=Saturday).",
+        "type": 2,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        },
+        "nullable": true,
+        "minimum": 0,
+        "numeric": "int"
+      },
+      {
+        "name": "day_of_month",
+        "description": "Day of the month for monthly schedules.",
+        "type": 2,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        },
+        "nullable": true,
+        "minimum": 1,
+        "numeric": "int"
+      },
+      {
+        "name": "month",
+        "description": "Month for yearly schedules (1=January to 12=December).",
+        "type": 2,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        },
+        "nullable": true,
+        "minimum": 1,
+        "numeric": "int"
+      },
+      {
+        "name": "visit_time",
+        "description": "Time of the visit in HH:MM format.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        },
+        "pattern": "^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$"
+      },
+      {
+        "name": "is_active",
+        "description": "Whether the schedule is currently active.",
+        "type": 3,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational status"
+        }
+      },
+      {
+        "name": "start_date",
+        "description": "Date when the schedule begins.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        },
+        "format": "date"
+      },
+      {
+        "name": "end_date",
+        "description": "Date when the schedule ends, null for indefinite.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        },
+        "nullable": true,
+        "format": "date"
+      },
+      {
+        "name": "observations",
+        "description": "Notes about the schedule.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        },
+        "nullable": true
+      },
+      {
+        "name": "created_by_user",
+        "description": "ID of the user who created the schedule.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Foreign Key"
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "institution_id"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "prison_unit_name"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "recurrence_type"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "is_active"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "created_by_user"
+        ],
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "institution_id"
+        ],
+        "referenced_entity": {
+          "name": "religious_institution"
+        },
+        "referenced_fields": [
+          "id"
+        ]
+      },
+      {
+        "referencing_fields": [
+          "created_by_user"
+        ],
+        "referenced_entity": {
+          "name": "user"
+        },
+        "referenced_fields": [
+          "id"
+        ]
+      }
+    ]
+  },
+  "task": {
+    "id": "69b85f53f0b0eafa85d3ccc1",
+    "root": "696e2051238aeb4c8defbf03",
+    "project": "696e2050238aeb4c8defbf02",
+    "user": "18014330-e0b1-706f-d8ff-e684667c1213"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}

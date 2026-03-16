@@ -1,0 +1,157 @@
+{
+  "id": "102019c56ec99467c3cab379750b6e91cd4",
+  "version": "102019c56ec99467a0e99bfca1c96ce8536",
+  "schema": {
+    "name": "user",
+    "description": "System users with access roles and authentication credentials.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for the user.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "System identifier"
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "email",
+        "description": "User email address used for login and communication.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "PII"
+        },
+        "format": "email"
+      },
+      {
+        "name": "password_hash",
+        "description": "Encrypted password hash for authentication.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 4,
+          "reason": "Authentication Credential"
+        },
+        "encryption": true,
+        "format": "password"
+      },
+      {
+        "name": "full_name",
+        "description": "Full legal name of the user.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "PII"
+        }
+      },
+      {
+        "name": "role",
+        "description": "Role assigned to the user defining their permissions.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Access Control"
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "Admin"
+          },
+          {
+            "number": 2,
+            "value": "User"
+          }
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "email"
+        ],
+        "unique": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "role"
+        ],
+        "order": false
+      }
+    ]
+  },
+  "task": {
+    "id": "698f14f0c9b35a1d23121b4a",
+    "root": "696e2051238aeb4c8defbf03",
+    "project": "696e2050238aeb4c8defbf02",
+    "user": "18014330-e0b1-706f-d8ff-e684667c1213"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}

@@ -1,0 +1,285 @@
+{
+  "id": "102019c56ec99467ad1afa299961fcc8b46",
+  "version": "102019c56ec99467a0e99bfca1c96ce8536",
+  "schema": {
+    "name": "authorized_religious_member",
+    "description": "Registry of authorized members from religious institutions permitted to visit.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for the member.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "System identifier"
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "full_name",
+        "description": "Full name of the religious member.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "PII"
+        }
+      },
+      {
+        "name": "cpf",
+        "description": "Brazilian individual tax ID (CPF).",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "PII"
+        },
+        "pattern": "^\\d{11}$"
+      },
+      {
+        "name": "phone",
+        "description": "Contact phone number.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "PII"
+        },
+        "nullable": true
+      },
+      {
+        "name": "email",
+        "description": "Contact email address.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "PII"
+        },
+        "nullable": true,
+        "format": "email"
+      },
+      {
+        "name": "institution_id",
+        "description": "Identifier of the religious institution.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Foreign Key"
+        }
+      },
+      {
+        "name": "prison_unit_name",
+        "description": "Name of the prison unit they are authorized for.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        }
+      },
+      {
+        "name": "member_role",
+        "description": "Role or position of the member.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "Coordinator"
+          },
+          {
+            "number": 2,
+            "value": "Supervisor"
+          },
+          {
+            "number": 3,
+            "value": "Member"
+          }
+        ]
+      },
+      {
+        "name": "authorization_date",
+        "description": "Date when the member was authorized.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        },
+        "format": "date"
+      },
+      {
+        "name": "is_active",
+        "description": "Whether the member is currently authorized.",
+        "type": 3,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational status"
+        }
+      },
+      {
+        "name": "photo_url",
+        "description": "URL to the member's photo.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "PII"
+        },
+        "nullable": true
+      },
+      {
+        "name": "observations",
+        "description": "Notes about the member.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Operational data"
+        },
+        "nullable": true
+      },
+      {
+        "name": "created_by_user",
+        "description": "ID of the user who created the member record.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Foreign Key"
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "cpf"
+        ],
+        "unique": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "institution_id"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "full_name"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "prison_unit_name"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "is_active"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "created_by_user"
+        ],
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "institution_id"
+        ],
+        "referenced_entity": {
+          "name": "religious_institution"
+        },
+        "referenced_fields": [
+          "id"
+        ]
+      },
+      {
+        "referencing_fields": [
+          "created_by_user"
+        ],
+        "referenced_entity": {
+          "name": "user"
+        },
+        "referenced_fields": [
+          "id"
+        ]
+      }
+    ]
+  },
+  "task": {
+    "id": "698f14f0c9b35a1d23121b4a",
+    "root": "696e2051238aeb4c8defbf03",
+    "project": "696e2050238aeb4c8defbf02",
+    "user": "18014330-e0b1-706f-d8ff-e684667c1213"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}
