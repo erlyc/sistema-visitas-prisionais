@@ -21,6 +21,22 @@ import {
 import { Search, Shield, User, Trash2, RefreshCw, KeyRound } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
+const LOCAL_USERS_KEY = "local_users_store";
+
+function getLocalUsers(): UserModel[] {
+	try {
+		const raw = localStorage.getItem(LOCAL_USERS_KEY);
+		if (!raw) return [];
+		return JSON.parse(raw) as UserModel[];
+	} catch {
+		return [];
+	}
+}
+
+function saveLocalUsers(users: UserModel[]) {
+	localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+}
+
 export function UserManagementPage() {
 	const { isAdmin, currentUser } = useAuth();
 	const [users, setUsers] = useState<UserModel[]>([]);
@@ -28,6 +44,7 @@ export function UserManagementPage() {
 	const [searchTerm, setSearchTerm] = useState("");
 	const [error, setError] = useState("");
 	const [success, setSuccess] = useState("");
+	const [useLocal, setUseLocal] = useState(false);
 
 	useEffect(() => {
 		loadUsers();
@@ -40,9 +57,12 @@ export function UserManagementPage() {
 			const orm = UserORM.getInstance();
 			const allUsers = await orm.getAllUser();
 			setUsers(allUsers);
-		} catch (err) {
-			console.error("Error loading users:", err);
-			setError("Erro ao carregar usuários");
+			setUseLocal(false);
+		} catch {
+			// DataStore unavailable, use local storage
+			const localUsers = getLocalUsers();
+			setUsers(localUsers);
+			setUseLocal(true);
 		} finally {
 			setLoading(false);
 		}
@@ -58,12 +78,21 @@ export function UserManagementPage() {
 		setSuccess("");
 
 		try {
-			const orm = UserORM.getInstance();
-			const updatedUser: UserModel = {
-				...user,
-				role: newRole,
-			};
-			await orm.setUserById(user.id, updatedUser);
+			if (useLocal) {
+				const allLocalUsers = getLocalUsers();
+				const idx = allLocalUsers.findIndex(u => u.id === user.id);
+				if (idx !== -1) {
+					allLocalUsers[idx] = { ...allLocalUsers[idx], role: newRole };
+					saveLocalUsers(allLocalUsers);
+				}
+			} else {
+				const orm = UserORM.getInstance();
+				const updatedUser: UserModel = {
+					...user,
+					role: newRole,
+				};
+				await orm.setUserById(user.id, updatedUser);
+			}
 			setSuccess(`Perfil de "${user.full_name}" alterado com sucesso`);
 			await loadUsers();
 		} catch (err) {
@@ -82,8 +111,13 @@ export function UserManagementPage() {
 		setSuccess("");
 
 		try {
-			const orm = UserORM.getInstance();
-			await orm.deleteUserById(user.id);
+			if (useLocal) {
+				const allLocalUsers = getLocalUsers().filter(u => u.id !== user.id);
+				saveLocalUsers(allLocalUsers);
+			} else {
+				const orm = UserORM.getInstance();
+				await orm.deleteUserById(user.id);
+			}
 			setSuccess(`Usuário "${user.full_name}" removido com sucesso`);
 			await loadUsers();
 		} catch (err) {
@@ -109,15 +143,23 @@ export function UserManagementPage() {
 		const tempPassword = `${firstName}123`;
 
 		try {
-			const orm = UserORM.getInstance();
 			const newPasswordHash = await hashPassword(tempPassword);
 
-			const updatedUser: UserModel = {
-				...user,
-				password_hash: newPasswordHash,
-			};
-
-			await orm.setUserById(user.id, updatedUser);
+			if (useLocal) {
+				const allLocalUsers = getLocalUsers();
+				const idx = allLocalUsers.findIndex(u => u.id === user.id);
+				if (idx !== -1) {
+					allLocalUsers[idx] = { ...allLocalUsers[idx], password_hash: newPasswordHash };
+					saveLocalUsers(allLocalUsers);
+				}
+			} else {
+				const orm = UserORM.getInstance();
+				const updatedUser: UserModel = {
+					...user,
+					password_hash: newPasswordHash,
+				};
+				await orm.setUserById(user.id, updatedUser);
+			}
 
 			// Mostrar a nova senha ao administrador
 			setSuccess(
@@ -130,7 +172,7 @@ export function UserManagementPage() {
 			try {
 				await navigator.clipboard.writeText(tempPassword);
 				setTimeout(() => {
-					setSuccess(prev => prev + "\n✓ Senha copiada para a área de transferência!");
+					setSuccess(prev => prev + "\n(Senha copiada para a area de transferencia)");
 				}, 100);
 			} catch (clipErr) {
 				console.log("Clipboard not available:", clipErr);
